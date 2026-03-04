@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+    <header class="hero">
+        <h1 data-aos="fade" data-aos-duration = "700">Анимация на скролл</h1>
+        <p data-aos="fade" data-aos-duration = "700" data-aos-delay="200">Прокрути сайт чтобы увидеть блоки</p>
+    </header>
+    <main>
+        <section>
+            <h2>Секция 1</h2>
+            <p>Без анимации чисто стоит на месте</p>
+        </section>
+
+        <section data-aos="fade-left" data-aos-duration = "700" data-aos-offset ="270">
+            <h2>Секция 2</h2>
+            <p>Анимация появления слева</p>
+        </section>
+
+        <section class="services">
+            <h2>Услуги</h2>
+            <div class="cards">
+                <article class="card">Дизайн</article>
+                <article class="card">Вёрстка</article>
+                <article class="card">Анимация</article>
+            </div>
+        </section>
+
+        <section class="img-section">
+            <h2>Большая картинка</h2>
+            <div class="img">
+                <img src="https://images.unsplash.com/photo-1506452305024-9d3f02d1c9b5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+            </div>
+        </section>
+    </main>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".card",{
+            scrollTrigger:{
+                trigger:".services",
+                start:"top 80%",
+            },
+            opacity:0,
+            y:60,
+            duration: 0.7,
+            stagger: 0.2
+        });
+        gsap.to(".img img", {
+            scrollTrigger:{
+                trigger: ".img-section",
+                start: "top 80%",
+                end: "top 20%",
+                scrub: true
+            },
+            scale: 1.15
+        })
+    </script>
+</body>
+</html>
